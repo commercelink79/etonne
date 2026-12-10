@@ -10,11 +10,11 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f3f3f2;
+      --surface: #f2f2f0;
+      --charcoal: #141414;
       --ink: #000000;
-      --muted: #666664;
-      --line: #dededc;
-      --accent: #111111;
+      --muted: #6e6e6b;
+      --line: #e4e4e0;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -27,59 +27,52 @@
       scroll-behavior: smooth;
     }
     .shell {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
-    /* Prada-inspired Minimalist Intelligent Milano Header */
+    /* Prada + System Urban Minimalist Header */
     .header {
-      padding: 18px 24px;
+      padding: 16px 20px 14px;
       border-bottom: 1px solid var(--ink);
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 30;
+    }
+    .head-top {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 12px;
     }
     .nav {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
     .nav a { color: var(--ink); text-decoration: none; }
-    .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .brand-center {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .brand-center { text-align: center; }
     .brand-plaque {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4px 16px;
+      display: inline-block;
+      padding: 3px 14px;
       border: 1.5px solid var(--ink);
     }
     .brand {
       font-family: 'Syne', 'Barlow Condensed', sans-serif;
-      font-size: clamp(22px, 4.5vw, 32px);
+      font-size: clamp(22px, 4.5vw, 30px);
       font-weight: 800;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       margin: 0;
       line-height: 1.05;
-      text-indent: 0.24em;
+      text-indent: 0.22em;
     }
     .origin {
-      margin-top: 3px;
+      margin-top: 4px;
       font-family: 'Space Mono', 'JetBrains Mono', monospace;
       font-size: 8.5px;
       letter-spacing: 0.36em;
@@ -90,125 +83,132 @@
       background: var(--ink);
       color: #ffffff;
       border: 1px solid var(--ink);
-      padding: 8px 14px;
+      padding: 7px 12px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       cursor: pointer;
     }
 
-    /* Prada Editorial Split Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      border-bottom: 1px solid var(--ink);
+    /* Full-width Urban Campaign Banner */
+    .campaign {
+      position: relative;
+      background: var(--charcoal);
+      color: #ffffff;
     }
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    .hero-media {
-      background: var(--surface);
-      border-right: 1px solid var(--ink);
-      overflow: hidden;
-    }
-    @media (max-width: 760px) {
-      .hero-media { border-right: 0; border-bottom: 1px solid var(--ink); }
-    }
-    .hero-media img {
+    .campaign img {
       width: 100%;
-      height: 100%;
-      min-height: 360px;
-      max-height: 520px;
+      aspect-ratio: 4 / 3;
+      max-height: 500px;
       object-fit: cover;
       display: block;
+      opacity: 0.9;
     }
-    .hero-copy {
-      padding: 40px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--bg);
-    }
-    .tri-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Space Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-    .tri-icon {
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 10px solid var(--ink);
-    }
-    .hero-copy h2 {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.24;
-      margin: 18px 0 14px;
-    }
-    .hero-copy p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: #3f3f3d;
-      margin: 0 0 26px;
-    }
-    .btn-prada {
-      display: inline-block;
-      background: var(--ink);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 13px 24px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      align-self: flex-start;
-    }
-
-    /* Categories & Product Grid */
-    .shop-sec { padding: 42px 24px 10px; }
-    .shop-head {
+    .campaign-bar {
+      padding: 26px 20px 28px;
+      background: #ffffff;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--ink);
-      margin-bottom: 20px;
+      gap: 16px;
     }
-    .shop-head h2 {
-      font-size: clamp(22px, 3.6vw, 28px);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .meta-count {
+    .campaign-bar .tag {
       font-family: 'Space Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.24em;
       color: var(--muted);
     }
+    .campaign-bar h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 8px 0 6px;
+    }
+    .campaign-bar p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+    .btn-urban {
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    /* System-inspired Horizontal Mood Lookbook + Styled Strip */
+    .look-sec {
+      padding: 36px 20px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .sec-head h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      margin: 0;
+    }
+    .sec-head span { font-size: 11px; color: var(--muted); }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mood-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .mood-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+    .mood-cap {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      background: #ffffff;
+    }
+
+    /* Ready-To-Wear 3:4 Portrait Grid */
+    .shop-sec { padding: 38px 20px 10px; }
     .tabs {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
     .tab {
-      background: var(--bg);
+      flex: 0 0 auto;
+      background: #ffffff;
       border: 1px solid var(--line);
       color: var(--ink);
-      padding: 8px 16px;
+      padding: 8px 14px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       cursor: pointer;
     }
     .tab.active {
@@ -216,26 +216,23 @@
       color: #ffffff;
       border-color: var(--ink);
     }
-
     .look-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px 14px;
     }
-    @media (max-width: 640px) {
-      .look-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .look-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; }
     }
     .look-card {
-      border: 1px solid var(--line);
-      background: var(--bg);
       display: flex;
       flex-direction: column;
+      background: #ffffff;
     }
     .look-img {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
       background: var(--surface);
-      border-bottom: 1px solid var(--line);
       overflow: hidden;
     }
     .look-img img {
@@ -244,22 +241,26 @@
       object-fit: cover;
       display: block;
     }
-    .look-tag {
+    .pick-float {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--ink);
-      color: #ffffff;
-      padding: 4px 8px;
-      font-family: 'Space Mono', monospace;
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      cursor: pointer;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
     }
+    .pick-float.on { color: #000000; border-color: #000000; }
     .look-body {
-      padding: 18px 18px 20px;
+      padding: 10px 2px 4px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       flex: 1;
     }
     .look-top {
@@ -269,80 +270,44 @@
       font-size: 10px;
       color: var(--muted);
     }
-    .look-body h3 { margin: 2px 0 0; font-size: 16px; font-weight: 600; }
-    .look-price { font-size: 15px; font-weight: 700; }
-    .look-body p { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--muted); }
-    .spec-line {
-      font-size: 11.5px;
-      background: var(--surface);
-      padding: 8px 10px;
-      color: #333331;
-      margin-bottom: 10px;
+    .look-body h3 { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .look-price { font-size: 14px; font-weight: 700; }
+    .tag-row { display: flex; gap: 4px; margin-top: 2px; }
+    .tag-pill {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      color: var(--muted);
     }
+    .tag-pill.hot { border-color: var(--ink); color: var(--ink); }
     .size-row {
       display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 4px;
+      margin-top: 6px;
       flex-wrap: wrap;
     }
     .sz {
       border: 1px solid var(--line);
       background: #ffffff;
-      padding: 4px 10px;
+      padding: 3px 7px;
       font-family: 'Space Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       cursor: pointer;
     }
     .sz.on { background: var(--ink); color: #ffffff; border-color: var(--ink); }
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-    }
     .add-bag {
-      flex: 1;
+      margin-top: 8px;
+      width: 100%;
       background: var(--ink);
       color: #ffffff;
-      border: 1px solid var(--ink);
-      padding: 10px 12px;
+      border: 0;
+      padding: 9px 10px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       cursor: pointer;
     }
-    .pick-btn {
-      border: 1px solid var(--ink);
-      background: #ffffff;
-      color: var(--ink);
-      padding: 10px 14px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pick-btn.on { background: var(--surface); }
-
-    /* Prada Architectural Story Grid */
-    .story-grid {
-      margin: 48px 24px 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-    }
-    @media (max-width: 720px) {
-      .story-grid { grid-template-columns: 1fr; }
-    }
-    .story-cell {
-      padding: 26px 20px;
-      border-right: 1px solid var(--line);
-    }
-    .story-cell:last-child { border-right: 0; }
-    @media (max-width: 720px) {
-      .story-cell { border-right: 0; border-bottom: 1px solid var(--line); }
-      .story-cell:last-child { border-bottom: 0; }
-    }
-    .story-cell .tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
-    .story-cell h3 { margin: 8px 0 8px; font-size: 15px; font-weight: 700; }
-    .story-cell p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
 
     /* Bag Drawer */
     .drawer-bg {
@@ -395,7 +360,7 @@
       border: 0;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       cursor: pointer;
     }
     .toast {
@@ -413,7 +378,7 @@
     footer {
       margin-top: 48px;
       border-top: 1px solid var(--ink);
-      padding: 24px;
+      padding: 24px 20px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -428,41 +393,56 @@
 <body>
   <div class="shell">
     <header class="header">
-      <nav class="nav">
-        <a href="#looks">Collection</a>
-        <a href="#story">Milano</a>
-      </nav>
-      <div class="brand-center">
-        <div class="brand-plaque">
-          <h1 class="brand">ETONNE</h1>
+      <div class="head-top">
+        <nav class="nav">
+          <a href="#archive">Archive</a>
+          <a href="#looks">Shop</a>
+        </nav>
+        <div class="brand-center">
+          <div class="brand-plaque"><h1 class="brand">ETONNE</h1></div>
+          <div class="origin">MILANO · 1979</div>
         </div>
-        <div class="origin">MILANO · 1979</div>
+        <button class="bag-btn" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
       </div>
-      <button class="bag-btn" id="openBagBtn" type="button">BAG (<span id="bagCount">0</span>)</button>
     </header>
 
-    <section class="hero">
-      <div class="hero-media">
-        <img src="./hero.png" alt="ETONNE Milano Minimalist Tailoring" />
-      </div>
-      <div class="hero-copy">
+    <section class="campaign">
+      <img src="./hero.png" alt="ETONNE Milano City Chic" />
+      <div class="campaign-bar">
         <div>
-          <div class="tri-badge"><span class="tri-icon"></span><span>ETONNE · MILANO 1979</span></div>
-          <h2>불필요한 장식을 지운<br />밀라노식 지적인 미니멀리즘</h2>
-          <p>
-            이름은 프랑스어 ‘놀라게 하다(Étonner)’, 본질은 1979년 이탈리아 밀라노의
-            인텔리전트 테일러링과 테크니컬 원단입니다. 날카롭게 떨어지는 블랙&amp;화이트 수트,
-            나일론 아우터, 절제된 중성미가 만드는 현대적 럭셔리.
-          </p>
+          <div class="tag">ETONNE MILANO · URBAN MINIMALISM</div>
+          <h2>도시적 엣지와 밀라노 테일러링의 결합</h2>
+          <p>프라다의 인텔리전트한 블랙&amp;화이트 나일론 무드에 시크한 스트리트 테일러링을 더한 에톤 1979 컬렉션.</p>
         </div>
-        <a class="btn-prada" href="#looks">Explore Archive (40)</a>
+        <a class="btn-urban" href="#looks">SHOP ALL (40)</a>
+      </div>
+    </section>
+
+    <section class="look-sec" id="archive">
+      <div class="sec-head">
+        <h3>CITY ARCHIVE LOOKS</h3>
+        <span>2026 WINTER EDIT</span>
+      </div>
+      <div class="mood-grid">
+        <div class="mood-card">
+          <img src="./cat-outer.png" alt="ETONNE Outer Look" />
+          <div class="mood-cap"><span>LOOK 01</span><span>RE-NYLON</span></div>
+        </div>
+        <div class="mood-card">
+          <img src="./detail.png" alt="ETONNE Tailoring Detail" />
+          <div class="mood-cap"><span>LOOK 02</span><span>TAILORED</span></div>
+        </div>
+        <div class="mood-card">
+          <img src="./cat-bottom.png" alt="ETONNE Street Fit" />
+          <div class="mood-cap"><span>LOOK 03</span><span>BOYISH FIT</span></div>
+        </div>
       </div>
     </section>
 
     <section class="shop-sec" id="looks">
-      <div class="shop-head">
-        <h2>Ready-To-Wear</h2>
-        <div class="meta-count" id="metaCount">40 ITEMS</div>
+      <div class="sec-head">
+        <h3>READY-TO-WEAR</h3>
+        <span id="metaCount">40 ITEMS</span>
       </div>
       <div class="tabs" id="tabBar">
         <button class="tab active" data-cat="all">ALL (40)</button>
@@ -474,27 +454,9 @@
       <div class="look-grid" id="lookGrid"></div>
     </section>
 
-    <section class="story-grid" id="story">
-      <article class="story-cell">
-        <div class="tag">01 / INDUSTRIAL LUXURY</div>
-        <h3>테일러링과 나일론의 결합</h3>
-        <p>전통적인 이태리 울 개버딘과 가벼운 테크니컬 나일론을 나란히 배치해 현대적인 긴장감을 만듭니다.</p>
-      </article>
-      <article class="story-cell">
-        <div class="tag">02 / MONOCHROME CODE</div>
-        <h3>선명한 흑백과 시멘트 톤</h3>
-        <p>과한 색을 비우고 블랙, 화이트, 슬레이트 그레이의 명도 대비만으로 실루엣의 힘을 보여줍니다.</p>
-      </article>
-      <article class="story-cell">
-        <div class="tag">03 / GENDERLESS FIT</div>
-        <h3>직선적인 어깨와 절제된 핏</h3>
-        <p>성별의 경계를 흐리는 직선 재단으로 누가 입어도 단정하고 지적인 인상을 남깁니다.</p>
-      </article>
-    </section>
-
     <footer>
       <span>ETONNE · MILANO 1979</span>
-      <span>INTELLIGENT MINIMALISM</span>
+      <span>URBAN INTELLIGENT ARCHIVE</span>
     </footer>
   </div>
 
@@ -515,53 +477,49 @@
 
   <script>
     const ITEMS = [
-      // TAILORING & OUTER (10) - 100~200만 원대
-      { id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'SIGNATURE', name: '비엘라 박시 싱글 블레이저', price: 1280000, img: './hero.png', spec: '이태리 울 개버딘 · 블랙 / 스톤', sizes: ['S', 'M', 'L'], note: '직선 숄더와 군더더기 없는 라펠 라인의 에톤 시그니처 자켓.' },
-      { id: 'ET-JK02', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'NEW', name: '밀라노 리나일론 크롭 패딩', price: 1680000, img: './cat-outer.png', spec: '이태리 테크니컬 나일론 · 구스다운 90:10', sizes: ['S', 'M'], note: '매트한 나일론 텍스처와 입체 하이넥이 돋보이는 테일러드 패딩.' },
-      { id: 'ET-JK03', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '더블 브레스티드 울 수트 자켓', price: 1420000, img: './detail.png', spec: '버진 울 · 에스프레소 / 블랙', sizes: ['S', 'M', 'L'], note: '정교한 버튼 배열과 매니쉬한 실루엣의 포멀 더블 자켓.' },
-      { id: 'ET-CT04', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '아틀리에 리버시블 울 맥시 코트', price: 1890000, img: './cat-outer.png', spec: '더블 페이스 울 · 차콜', sizes: ['S', 'M'], note: '발목까지 곧게 떨어지는 직선형 밀라노 롱 코트.' },
-      { id: 'ET-JK05', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '테크니컬 나일론 셔츠 블루종', price: 1120000, img: './hero.png', spec: '발수 나일론 · 딥 블랙', sizes: ['S', 'M'], note: '스냅 버튼과 지퍼 포켓으로 실용성을 더한 미니멀 블루종.' },
-      { id: 'ET-PD06', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'WINTER', name: '벨티드 미디 푸퍼 다운 코트', price: 1940000, img: './cat-outer.png', spec: '구스다운 90:10 · 매트 블랙', sizes: ['S', 'M'], note: '허리 버클 벨트로 실루엣을 조이는 테크니컬 롱 패딩.' },
-      { id: 'ET-JK07', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '핀스트라이프 보이쉬 크롭 자켓', price: 1240000, img: './detail.png', spec: '울 스트라이프 · 네이비', sizes: ['S', 'M', 'L'], note: '슬랙스와 세트업으로 입는 정갈한 스트라이프 자켓.' },
-      { id: 'ET-CT08', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '개버딘 스톰 플랩 트렌치 코트', price: 1560000, img: './cat-outer.png', spec: '고밀도 코튼 개버딘 · 슬레이트', sizes: ['S', 'M'], note: '군더더기를 덜어낸 히든 버튼 미니멀 트렌치.' },
-      { id: 'ET-JK09', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '메탈 트라이앵글 퀼팅 자켓', price: 1350000, img: './hero.png', spec: '나일론+울 · 블랙', sizes: ['S', 'M'], note: '뒷목 삼각 엠블럼이 포인트인 경량 아우터.' },
-      { id: 'ET-CT10', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'ARCHIVE', name: '1979 캐시미어 테일러드 롱 코트', price: 1980000, img: './cat-outer.png', spec: '캐시미어 100% · 느와르 블랙', sizes: ['S', 'M'], note: '최상급 캐시미어로 제작된 밀라노 아카이브 코트.' },
+      { id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '비엘라 박시 싱글 블레이저', price: 1280000, img: './hero.png', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-JK02', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'NEW', name: '밀라노 리나일론 크롭 패딩', price: 1680000, img: './cat-outer.png', spec: '테크니컬 나일론', sizes: ['S', 'M'] },
+      { id: 'ET-JK03', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '더블 브레스티드 울 수트 자켓', price: 1420000, img: './detail.png', spec: '버진 울', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-CT04', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '아틀리에 리버시블 울 맥시 코트', price: 1890000, img: './cat-outer.png', spec: '더블 페이스 울', sizes: ['S', 'M'] },
+      { id: 'ET-JK05', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '테크니컬 나일론 셔츠 블루종', price: 1120000, img: './hero.png', spec: '발수 나일론', sizes: ['S', 'M'] },
+      { id: 'ET-PD06', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'NEW', name: '벨티드 미디 푸퍼 다운 코트', price: 1940000, img: './cat-outer.png', spec: '구스다운 90:10', sizes: ['S', 'M'] },
+      { id: 'ET-JK07', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '핀스트라이프 보이쉬 크롭 자켓', price: 1240000, img: './detail.png', spec: '울 스트라이프', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-CT08', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '개버딘 스톰 플랩 트렌치 코트', price: 1560000, img: './cat-outer.png', spec: '코튼 개버딘', sizes: ['S', 'M'] },
+      { id: 'ET-JK09', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '메탈 트라이앵글 퀼팅 자켓', price: 1350000, img: './hero.png', spec: '나일론+울', sizes: ['S', 'M'] },
+      { id: 'ET-CT10', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '1979 캐시미어 테일러드 롱 코트', price: 1980000, img: './cat-outer.png', spec: '캐시미어 100%', sizes: ['S', 'M'] },
 
-      // KNIT & SHIRT (10) - 40~70만 원대
-      { id: 'ET-KN01', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'BEST', name: '파인 리브 크롭 가디건', price: 540000, img: './cat-knit.png', spec: '코튼 캐시미어 · 크림 / 블랙', sizes: ['S', 'M'], note: '단정한 넥라인과 탄탄한 골지 조직의 데일리 니트.' },
-      { id: 'ET-SH02', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'HOT', name: '밀라노 포플린 스트라이프 셔츠', price: 460000, img: './cat-knit.png', spec: '고밀도 코튼 100% · 스카이 블루', sizes: ['S', 'M', 'L'], note: '칼라 각도와 커프스 마감이 살아 있는 이태리 드레스 셔츠.' },
-      { id: 'ET-KN03', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '지오메트릭 자카드 니트 베스트', price: 480000, img: './detail.png', spec: '울 100% · 블랙×화이트', sizes: ['FREE'], note: '셔츠 위에 레이어드하기 좋은 모던 패턴 조끼.' },
-      { id: 'ET-TP04', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', name: '테크 코튼 롱슬리브 티셔츠', price: 420000, img: './cat-knit.png', spec: '컴팩트 코튼 · 화이트 / 블랙', sizes: ['S', 'M'], note: '가슴 삼각 로고 패치가 들어간 미니멀 롱슬리브.' },
-      { id: 'ET-SH05', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '히든 플래킷 화이트 포플린 셔츠', price: 520000, img: './cat-knit.png', spec: '코튼 100% · 퓨어 화이트', sizes: ['S', 'M', 'L'], note: '단추가 보이지 않는 깔끔한 히든 여밈 셔츠.' },
-      { id: 'ET-KN06', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '모헤어 브러쉬드 풀오버', price: 640000, img: './detail.png', spec: '키드 모헤어 · 그레이', sizes: ['FREE'], note: '풍성한 텍스처와 심플한 라운드 넥의 니트.' },
-      { id: 'ET-TP07', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '1979 이태리 자수 니트 폴로 톱', price: 450000, img: './cat-knit.png', spec: '메리노 울 · 블랙 / 크림', sizes: ['S', 'M'], note: '슬림한 실루엣의 하프 슬리브 니트 폴로.' },
-      { id: 'ET-KN08', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '캐시미어 투웨이 집업 니트', price: 680000, img: './cat-knit.png', spec: '캐시미어 100% · 차콜', sizes: ['S', 'M'], note: '메탈 지퍼로 라인을 조절하는 슬림 니트 가디건.' },
-      { id: 'ET-SH09', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '나일론 포켓 오버사이즈 셔츠', price: 580000, img: './cat-knit.png', spec: '코튼+나일론 · 블랙', sizes: ['S', 'M'], note: '가슴 나일론 포켓 디테일로 포인트를 준 보이쉬 셔츠.' },
-      { id: 'ET-KN10', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '아틀리에 램스울 릴렉스 스웨터', price: 610000, img: './hero.png', spec: '램스울 100% · 에스프레소', sizes: ['FREE'], note: '여유 있는 어깨선으로 자연스럽게 떨어지는 라운드 니트.' },
+      { id: 'ET-KN01', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'BEST', name: '파인 리브 크롭 가디건', price: 540000, img: './cat-knit.png', spec: '코튼 캐시미어', sizes: ['S', 'M'] },
+      { id: 'ET-SH02', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', name: '밀라노 포플린 스트라이프 셔츠', price: 460000, img: './cat-knit.png', spec: '고밀도 코튼', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-KN03', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '지오메트릭 자카드 니트 베스트', price: 480000, img: './detail.png', spec: '울 100%', sizes: ['FREE'] },
+      { id: 'ET-TP04', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', name: '테크 코튼 롱슬리브 티셔츠', price: 420000, img: './cat-knit.png', spec: '컴팩트 코튼', sizes: ['S', 'M'] },
+      { id: 'ET-SH05', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '히든 플래킷 화이트 포플린 셔츠', price: 520000, img: './cat-knit.png', spec: '코튼 100%', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-KN06', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '모헤어 브러쉬드 풀오버', price: 640000, img: './detail.png', spec: '키드 모헤어', sizes: ['FREE'] },
+      { id: 'ET-TP07', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '1979 이태리 자수 니트 폴로 톱', price: 450000, img: './cat-knit.png', spec: '메리노 울', sizes: ['S', 'M'] },
+      { id: 'ET-KN08', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '캐시미어 투웨이 집업 니트', price: 680000, img: './cat-knit.png', spec: '캐시미어 100%', sizes: ['S', 'M'] },
+      { id: 'ET-SH09', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '나일론 포켓 오버사이즈 셔츠', price: 580000, img: './cat-knit.png', spec: '코튼+나일론', sizes: ['S', 'M'] },
+      { id: 'ET-KN10', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '아틀리에 램스울 릴렉스 스웨터', price: 610000, img: './hero.png', spec: '램스울 100%', sizes: ['FREE'] },
 
-      // PANTS & SKIRT (10) - 40~70만 원대
-      { id: 'ET-BT01', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'HOT', name: '투턱 와이드 개버딘 치노 팬츠', price: 590000, img: './cat-bottom.png', spec: '코튼 개버딘 · 베이지 / 블랙', sizes: ['S', 'M', 'L'], note: '정교한 투턱 주름으로 다리가 길어 보이는 와이드 팬츠.' },
-      { id: 'ET-BT02', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'BEST', name: '테크 나일론 플리츠 미디 스커트', price: 560000, img: './cat-bottom.png', spec: '리나일론 · 블랙', sizes: ['S', 'M'], note: '바스락거리는 나일론 소재에 칼주름 플리츠를 잡은 스커트.' },
-      { id: 'ET-BT03', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', name: '이태리 셀비지 스트레이트 데님', price: 640000, img: './cat-bottom.png', spec: '오가닉 데님 · 다크 인디고', sizes: ['S', 'M', 'L'], note: '생지 컬러와 직선 핏의 포멀 데님.' },
-      { id: 'ET-BT04', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '랩 실루엣 울 미디 스커트', price: 620000, img: './cat-bottom.png', spec: '버진 울 · 차콜 그레이', sizes: ['S', 'M'], note: '비대칭 랩 여밈이 건축적인 실루엣을 만드는 스커트.' },
-      { id: 'ET-BT05', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '핀스트라이프 하이웨이스트 슬랙스', price: 580000, img: './hero.png', spec: '울 스트라이프 · 네이비', sizes: ['S', 'M', 'L'], note: '매니쉬한 핀스트라이프 원단의 완벽한 센터 크리즈 팬츠.' },
-      { id: 'ET-BT06', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '실크 울 턱시도 팬츠', price: 670000, img: './cat-bottom.png', spec: '실크 울 · 느와르 블랙', sizes: ['S', 'M'], note: '드레시한 무드의 포멀 와이드 테일러드 팬츠.' },
-      { id: 'ET-BT07', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '니트 리브 A라인 미디 스커트', price: 470000, img: './cat-bottom.png', spec: '메리노 울 · 그레이', sizes: ['S', 'M'], note: '가디건과 세트업으로 입기 좋은 부드러운 스커트.' },
-      { id: 'ET-BT08', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '이태리 울 버뮤다 쇼츠', price: 490000, img: './cat-bottom.png', spec: '이태리 울 · 블랙', sizes: ['S', 'M'], note: '무릎 위 깔끔한 기장의 중성적 테일러드 반바지.' },
-      { id: 'ET-BT09', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '버클 벨트 미니스커트', price: 530000, img: './detail.png', spec: '울 크레이프 · 블랙', sizes: ['S', 'M'], note: '실버 버클 벨트가 포함된 미니멀 스커트.' },
-      { id: 'ET-BT10', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '스트링 나일론 카고 팬츠', price: 570000, img: './cat-bottom.png', spec: '테크니컬 나일론 · 슬레이트', sizes: ['S', 'M', 'L'], note: '밑단 스트링으로 핏을 조절하는 밀라노 스트리트 팬츠.' },
+      { id: 'ET-BT01', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'BEST', name: '투턱 와이드 개버딘 치노 팬츠', price: 590000, img: './cat-bottom.png', spec: '코튼 개버딘', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-BT02', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', name: '테크 나일론 플리츠 미디 스커트', price: 560000, img: './cat-bottom.png', spec: '리나일론', sizes: ['S', 'M'] },
+      { id: 'ET-BT03', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', name: '이태리 셀비지 스트레이트 데님', price: 640000, img: './cat-bottom.png', spec: '오가닉 데님', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-BT04', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '랩 실루엣 울 미디 스커트', price: 620000, img: './cat-bottom.png', spec: '버진 울', sizes: ['S', 'M'] },
+      { id: 'ET-BT05', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '핀스트라이프 하이웨이스트 슬랙스', price: 580000, img: './hero.png', spec: '울 스트라이프', sizes: ['S', 'M', 'L'] },
+      { id: 'ET-BT06', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '실크 울 턱시도 팬츠', price: 670000, img: './cat-bottom.png', spec: '실크 울', sizes: ['S', 'M'] },
+      { id: 'ET-BT07', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '니트 리브 A라인 미디 스커트', price: 470000, img: './cat-bottom.png', spec: '메리노 울', sizes: ['S', 'M'] },
+      { id: 'ET-BT08', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '이태리 울 버뮤다 쇼츠', price: 490000, img: './cat-bottom.png', spec: '이태리 울', sizes: ['S', 'M'] },
+      { id: 'ET-BT09', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '버클 벨트 미니스커트', price: 530000, img: './detail.png', spec: '울 크레이프', sizes: ['S', 'M'] },
+      { id: 'ET-BT10', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '스트링 나일론 카고 팬츠', price: 570000, img: './cat-bottom.png', spec: '테크니컬 나일론', sizes: ['S', 'M', 'L'] },
 
-      // CAP & SCARF (10) - 20~30만 원대
-      { id: 'ET-AC01', cat: 'acc', catName: 'CAP & SCARF', tag: 'BEST', name: '리나일론 트라이앵글 볼캡', price: 240000, img: './cat-acc.png', spec: '테크니컬 나일론 · 블랙 / 네이비', sizes: ['FREE'], note: '측면 삼각 엠블럼이 들어간 시그니처 나일론 캡.' },
-      { id: 'ET-AC02', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '블랙·그레이 스키니 니트 스카프', price: 280000, img: './cat-acc.png', spec: '메리노 울 100% · 모노톤', sizes: ['FREE'], note: '목에 가볍게 둘러 길게 늘어뜨리는 이태리 니트 스카프.' },
-      { id: 'ET-AC03', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '나일론 스톰 버킷 햇', price: 290000, img: './cat-acc.png', spec: '발수 나일론 · 블랙', sizes: ['FREE'], note: '스티치 디테일과 깊이감 있는 크라운의 모던 버킷 햇.' },
-      { id: 'ET-AC04', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '캐시미어 로고 패치 비니', price: 260000, img: './cat-acc.png', spec: '캐시미어 울 · 차콜 / 블랙', sizes: ['FREE'], note: 'ETONNE 메탈 라벨이 들어간 미니멀 숏 비니.' },
-      { id: 'ET-AC05', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '밀라노 실크 투왈 까레 스카프', price: 320000, img: './cat-acc.png', spec: '실크 100% · 지오메트릭 프린트', sizes: ['FREE'], note: '건축적 기하학 패턴이 담긴 정사각 실크 스카프.' },
-      { id: 'ET-AC06', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '워싱 코튼 6패널 캡', price: 250000, img: './cat-acc.png', spec: '코튼 트윌 · 스톤 그레이', sizes: ['FREE'], note: '담백한 로고 자수가 들어간 데일리 볼캡.' },
-      { id: 'ET-AC07', cat: 'acc', catName: 'CAP & SCARF', tag: 'WINTER', name: '캐시미어 더블 페이스 머플러', price: 360000, img: './cat-acc.png', spec: '캐시미어 100% · 블랙&그레이', sizes: ['FREE'], note: '코트 위에 숄처럼 걸칠 수 있는 넉넉한 폭의 머플러.' },
-      { id: 'ET-AC08', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '개버딘 바이저 스포츠 캡', price: 270000, img: './cat-acc.png', spec: '울 개버딘 · 블랙', sizes: ['FREE'], note: '수트 원단으로 제작해 포멀룩에도 어울리는 캡.' },
-      { id: 'ET-AC09', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '실크 트윌 타이 스카프', price: 230000, img: './cat-acc.png', spec: '실크 100% · 블랙×화이트', sizes: ['FREE'], note: '셔츠 칼라 안에 타이처럼 매치하는 클래식 스카프.' },
-      { id: 'ET-AC10', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '울 펠트 미니멀 베레', price: 280000, img: './cat-acc.png', spec: '울 100% · 블랙 / 차콜', sizes: ['FREE'], note: '깔끔한 파이핑 마감으로 형태가 유지되는 베레.' }
+      { id: 'ET-AC01', cat: 'acc', catName: 'CAP & SCARF', tag: 'BEST', name: '리나일론 트라이앵글 볼캡', price: 240000, img: './cat-acc.png', spec: '테크니컬 나일론', sizes: ['FREE'] },
+      { id: 'ET-AC02', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '블랙·그레이 스키니 니트 스카프', price: 280000, img: './cat-acc.png', spec: '메리노 울', sizes: ['FREE'] },
+      { id: 'ET-AC03', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '나일론 스톰 버킷 햇', price: 290000, img: './cat-acc.png', spec: '발수 나일론', sizes: ['FREE'] },
+      { id: 'ET-AC04', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '캐시미어 로고 패치 비니', price: 260000, img: './cat-acc.png', spec: '캐시미어 울', sizes: ['FREE'] },
+      { id: 'ET-AC05', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '밀라노 실크 투왈 까레 스카프', price: 320000, img: './cat-acc.png', spec: '실크 100%', sizes: ['FREE'] },
+      { id: 'ET-AC06', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '워싱 코튼 6패널 캡', price: 250000, img: './cat-acc.png', spec: '코튼 트윌', sizes: ['FREE'] },
+      { id: 'ET-AC07', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '캐시미어 더블 페이스 머플러', price: 360000, img: './cat-acc.png', spec: '캐시미어 100%', sizes: ['FREE'] },
+      { id: 'ET-AC08', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '개버딘 바이저 스포츠 캡', price: 270000, img: './cat-acc.png', spec: '울 개버딘', sizes: ['FREE'] },
+      { id: 'ET-AC09', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '실크 트윌 타이 스카프', price: 230000, img: './cat-acc.png', spec: '실크 100%', sizes: ['FREE'] },
+      { id: 'ET-AC10', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '울 펠트 미니멀 베레', price: 280000, img: './cat-acc.png', spec: '울 100%', sizes: ['FREE'] }
     ];
 
     const state = { cat: 'all', sizes: {}, picks: new Set(), bag: [] };
@@ -591,21 +549,17 @@
           <article class="look-card">
             <div class="look-img">
               <img src="${i.img}" alt="${i.name}" />
-              ${i.tag ? `<span class="look-tag">${i.tag}</span>` : ''}
+              <button type="button" class="pick-float ${picked ? 'on' : ''}" data-pick="${i.id}">${picked ? '♥' : '♡'}</button>
             </div>
             <div class="look-body">
-              <div class="look-top"><span>${i.catName}</span><span>${i.id}</span></div>
+              <div class="look-top"><span>ETONNE</span><span>${i.id}</span></div>
               <h3>${i.name}</h3>
               <div class="look-price">${fmt(i.price)}</div>
-              <p>${i.note}</p>
-              <div class="spec-line">${i.spec}</div>
+              ${i.tag ? `<div class="tag-row"><span class="tag-pill hot">${i.tag}</span><span class="tag-pill">${i.spec}</span></div>` : ''}
               <div class="size-row">
                 ${i.sizes.map(s => `<button type="button" class="sz ${s === cur ? 'on' : ''}" data-id="${i.id}" data-sz="${s}">${s}</button>`).join('')}
               </div>
-              <div class="actions">
-                <button type="button" class="add-bag" data-add="${i.id}">장바구니 담기</button>
-                <button type="button" class="pick-btn ${picked ? 'on' : ''}" data-pick="${i.id}">${picked ? '♥' : '♡'}</button>
-              </div>
+              <button type="button" class="add-bag" data-add="${i.id}">장바구니 담기</button>
             </div>
           </article>
         `;
@@ -615,7 +569,7 @@
     function renderBag() {
       bagCount.textContent = state.bag.reduce((s, x) => s + x.qty, 0);
       if (!state.bag.length) {
-        bagBody.innerHTML = '<p style="color:#666664;font-size:13px;text-align:center;padding:36px 0;">장바구니가 비어 있습니다.</p>';
+        bagBody.innerHTML = '<p style="color:#6e6e6b;font-size:13px;text-align:center;padding:36px 0;">장바구니가 비어 있습니다.</p>';
         bagTotal.textContent = '0원';
         return;
       }
@@ -625,8 +579,8 @@
         return `
           <div class="bag-row">
             <div>
-              <div style="font-size:13.5px;font-weight:600;">${b.name}</div>
-              <div style="font-size:11.5px;color:#666664;">옵션: ${b.size} · ${fmt(b.price)}</div>
+              <div style="font-size:13px;font-weight:600;">${b.name}</div>
+              <div style="font-size:11.5px;color:#6e6e6b;">옵션: ${b.size} · ${fmt(b.price)}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
               <button class="q-btn" type="button" data-idx="${idx}" data-d="-1">-</button>
@@ -651,7 +605,7 @@
     grid.addEventListener('click', e => {
       const sz = e.target.closest('.sz');
       if (sz) { state.sizes[sz.dataset.id] = sz.dataset.sz; render(); return; }
-      const pk = e.target.closest('.pick-btn');
+      const pk = e.target.closest('.pick-float');
       if (pk) {
         if (state.picks.has(pk.dataset.pick)) state.picks.delete(pk.dataset.pick);
         else state.picks.add(pk.dataset.pick);
