@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://etonne1979.com/sitemap.xml
