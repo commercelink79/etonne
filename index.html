@@ -478,6 +478,61 @@
     .order-result .rs-no { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 800; letter-spacing: 0.08em; margin: 9px 0; }
     .order-result .rs-msg { font-size: 11.5px; line-height: 1.7; color: var(--muted); }
     .order-result .rs-meta { font-family: 'Space Mono', monospace; font-size: 9.5px; margin-top: 9px; color: var(--ink); }
+
+    /* ===== NEW ARRIVAL : 밀라노 스트라이프 하이넥 집업 니트 ===== */
+    .launch { background: var(--charcoal); color: #ffffff; border-bottom: 1px solid var(--ink); }
+    .launch-head { padding: 28px 20px 20px; border-bottom: 1px solid #2b2b2b; }
+    .launch-eyebrow { font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.26em; color: #9a9a95; text-transform: uppercase; }
+    .launch-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+    .launch-head h2 { font-size: clamp(20px, 3.4vw, 27px); font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.3; }
+    .launch-en { margin-top: 7px; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8f8f8a; text-transform: uppercase; }
+    .launch-price { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+    .launch-gallery { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #2b2b2b; }
+    .launch-shot { border: 0; border-left: 1px solid #2b2b2b; background: #101010; padding: 0; cursor: pointer; display: block; text-align: left; font-family: inherit; color: #ffffff; }
+    .launch-shot:first-child { border-left: 0; }
+    .launch-shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .launch-shot .cap { display: flex; justify-content: space-between; gap: 4px; padding: 8px 10px 9px; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #a5a5a0; border-top: 1px solid #2b2b2b; }
+    .launch-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 15px 20px 18px; border-top: 1px solid #2b2b2b; }
+    .launch-foot .note { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: #8f8f8a; line-height: 1.8; }
+    .launch-foot button { background: #ffffff; color: var(--ink); border: 1px solid #ffffff; padding: 11px 18px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.14em; cursor: pointer; }
+    @media (max-width: 520px) {
+      .launch-shot .cap { font-size: 8px; letter-spacing: 0.02em; padding: 6px 7px 7px; }
+      .launch-foot button { width: 100%; }
+    }
+
+    /* 컬러 칩 (카드 · 상세) */
+    .color-row { display: flex; gap: 4px; margin-top: 7px; align-items: center; flex-wrap: wrap; }
+    .color-chip { width: 16px; height: 16px; padding: 0; border: 1px solid var(--line); background: #ffffff; cursor: pointer; }
+    .color-chip span { display: block; width: 100%; height: 100%; }
+    .color-chip.selected { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 1px; }
+    .color-count { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.1em; color: var(--muted); margin-left: 2px; }
+    .look-img img.zoomable { cursor: zoom-in; }
+
+    /* ===== PRODUCT DETAIL SHEET ===== */
+    .sheet.detail { width: min(520px, 100%); max-height: 94vh; }
+    .dt-gallery { background: var(--surface); border-bottom: 1px solid var(--ink); }
+    .dt-main { width: 100%; height: min(46vh, 430px); object-fit: contain; display: block; }
+    .dt-thumbs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    .dt-thumb { border: 0; border-left: 1px solid var(--line); background: #ffffff; padding: 0; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--muted); }
+    .dt-thumb:first-child { border-left: 0; }
+    .dt-thumb img { width: 100%; height: 56px; object-fit: cover; display: block; }
+    .dt-thumb span { display: block; padding: 6px 0; }
+    .dt-thumb.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+    .dt-block { padding: 16px 20px 20px; }
+    .dt-cat { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--muted); }
+    .dt-name { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 9px 0 4px; line-height: 1.35; }
+    .dt-en { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+    .dt-price { font-size: 17px; font-weight: 700; margin-top: 12px; }
+    .dt-spec { font-size: 11.5px; color: var(--muted); line-height: 1.6; margin-top: 7px; }
+    .dt-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--muted); margin: 18px 0 8px; }
+    .dt-colors { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dt-color { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: #ffffff; padding: 6px 11px 6px 7px; cursor: pointer; font-family: inherit; font-size: 11.5px; color: var(--ink); }
+    .dt-color i { width: 14px; height: 14px; display: block; border: 1px solid rgba(0, 0, 0, 0.16); }
+    .dt-color.active { border-color: var(--ink); }
+    .dt-sizes { display: flex; gap: 5px; flex-wrap: wrap; }
+    .dt-size { border: 1px solid var(--line); background: #ffffff; color: var(--ink); font-family: 'Space Mono', monospace; font-size: 10px; padding: 7px 14px; cursor: pointer; }
+    .dt-size.selected { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+    .dt-desc { font-size: 12.5px; line-height: 1.85; color: #3a3a38; margin: 16px 0 0; }
   </style>
 </head>
 <body>
@@ -485,6 +540,7 @@
     <header class="header">
       <div class="head-top">
         <nav class="nav">
+          <a href="#new">New</a>
           <a href="#archive">Archive</a>
           <a href="#looks">Shop</a>
         </nav>
@@ -505,6 +561,37 @@
           <p>프라다의 인텔리전트한 블랙&amp;화이트 나일론 무드에 시크한 스트리트 테일러링을 더한 에톤 1979 컬렉션.</p>
         </div>
         <a class="btn-urban" href="#looks">SHOP ALL (40)</a>
+      </div>
+    </section>
+
+    <section class="launch" id="new">
+      <div class="launch-head">
+        <div class="launch-eyebrow">ETONNE NEW ARRIVAL · 2026 WINTER</div>
+        <div class="launch-row">
+          <div>
+            <h2>밀라노 스트라이프 하이넥 집업 니트</h2>
+            <div class="launch-en">Milano Stripe High-Neck Zip-Up Knit · 3 Colorways · FREE</div>
+          </div>
+          <div class="launch-price">99,000원</div>
+        </div>
+      </div>
+      <div class="launch-gallery">
+        <button class="launch-shot" type="button" data-detail="ET-KN11" data-color="navy" aria-label="네이비 룩북 크게 보기">
+          <img src="./marais-navy-look.jpg" alt="밀라노 스트라이프 하이넥 집업 니트 네이비 룩북" />
+          <span class="cap"><span>NAVY</span><span>네이비</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-KN11" data-color="ivory" aria-label="아이보리 룩북 크게 보기">
+          <img src="./marais-ivory-look.jpg" alt="밀라노 스트라이프 하이넥 집업 니트 아이보리 룩북" />
+          <span class="cap"><span>IVORY</span><span>아이보리</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-KN11" data-color="pink" aria-label="그레이 핑크 룩북 크게 보기">
+          <img src="./marais-pink-look.jpg" alt="밀라노 스트라이프 하이넥 집업 니트 그레이 핑크 룩북" />
+          <span class="cap"><span>GREY PINK</span><span>그레이 핑크</span></span>
+        </button>
+      </div>
+      <div class="launch-foot">
+        <span class="note">이태리 헤어리 울 블렌드 · 스탠드 리브 칼라 · 투웨이 지퍼 · FREE</span>
+        <button type="button" data-detail="ET-KN11">3 COLORWAYS — 상세 보기</button>
       </div>
     </section>
 
@@ -635,6 +722,24 @@
     </div>
   </div>
 
+  <!-- 상품 상세 · 컬러 / 룩북 · 제품컷 -->
+  <div class="modal-bg bottom" id="detailBg">
+    <div class="sheet detail" role="dialog" aria-modal="true" aria-labelledby="dtName">
+      <div class="sheet-head">
+        <div>
+          <h3>ETONNE</h3>
+          <span class="sheet-sub">상품 상세 · 컬러 · 룩북</span>
+        </div>
+        <button class="close-btn" id="detailCloseBtn" type="button">닫기</button>
+      </div>
+      <div class="sheet-body" id="detailBody" style="padding:0;"></div>
+      <div class="sheet-foot">
+        <div class="co-row total" style="border-top:0;margin:0 0 10px;padding:0;font-size:13px;"><span id="dtOption">FREE</span><span id="dtPrice">99,000원</span></div>
+        <button class="btn-ink" id="dtAddBtn" type="button">장바구니 담기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 주문서 / 결제 준비 -->
   <div class="modal-bg bottom" id="checkoutBg">
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="coTitle">
@@ -695,6 +800,19 @@
     window.PG_CONFIG = { provider: 'portone_or_tosspayments', merchantId: '', ready: false };
 
     const BASE_ITEMS = [
+      { id: 'ET-KN11', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', badge: 'NEW',
+        name: '밀라노 스트라이프 하이넥 집업 니트',
+        nameEn: 'Milano Stripe High-Neck Zip-Up Knit',
+        price: 99000,
+        img: './marais-navy-look.jpg',
+        spec: '이태리 헤어리 울 블렌드 · 3 COLOR',
+        sizes: ['FREE'],
+        desc: '헤어리 터치 이태리 울 블렌드에 배색 스트라이프를 얹은 하이넥 집업 니트입니다. 스탠드형 리브 칼라와 아이보리 코드 풀 탭, 투웨이 지퍼가 도시적인 긴장을 만듭니다. 구조적인 블랙 와이드 테일러드 슬랙스 위에 이너로 받쳐 입거나 단독으로 걸쳐 밀라노식 레이어드 실루엣을 완성하세요.',
+        colors: [
+          { key: 'navy', name: '네이비', swatch: '#2c3c5e', look: './marais-navy-look.jpg', product: './marais-navy-product.jpg' },
+          { key: 'ivory', name: '아이보리', swatch: '#e9e1d1', look: './marais-ivory-look.jpg', product: './marais-ivory-product.jpg' },
+          { key: 'pink', name: '그레이 핑크', swatch: 'linear-gradient(135deg,#aab0b3 0 52%,#e7b6c3 52% 100%)', look: './marais-pink-look.jpg', product: './marais-pink-product.jpg' }
+        ] },
       { id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '스탠드 카라 싱글 스냅 하프 코트', price: 778000, img: './model-coat.png', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
       { id: 'ET-JK02', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'NEW', name: '시어링 트리밍 무스탕 자켓', price: 698000, img: './cat-outer.png', spec: '에코 시어링', sizes: ['S', 'M'] },
       { id: 'ET-JK03', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '캐시미어 더블 브레스티드 코트', price: 1088000, img: './detail.png', spec: '캐시미어 울', sizes: ['S', 'M', 'L'] },
@@ -752,6 +870,7 @@
       return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+    function productColors(p) { return (p && p.colors && p.colors.length) ? p.colors : null; }
 
     function loadCustomProducts() {
       try {
@@ -767,7 +886,7 @@
     let customProducts = loadCustomProducts();
     let ITEMS = customProducts.concat(BASE_ITEMS);
 
-    const state = { cat: 'all', sizes: {}, picks: new Set(), bag: [] };
+    const state = { cat: 'all', sizes: {}, colors: {}, picks: new Set(), bag: [] };
     const grid = document.getElementById('lookGrid');
     const metaCount = document.getElementById('metaCount');
     const bagCount = document.getElementById('bagCount');
@@ -802,10 +921,13 @@
         const sizes = (i.sizes && i.sizes.length) ? i.sizes : ['FREE'];
         const cur = state.sizes[i.id] || sizes[0];
         const picked = state.picks.has(i.id);
+        const cols = productColors(i);
+        const curColor = cols ? (cols.find(c => c.key === state.colors[i.id]) || cols[0]) : null;
+        const cardImg = curColor ? curColor.look : i.img;
         return `
           <article class="look-card">
             <div class="look-img">
-              <img src="${esc(i.img)}" alt="${esc(i.name)}" />
+              <img class="zoomable" src="${esc(cardImg)}" alt="${esc(i.name)}${curColor ? ' ' + esc(curColor.name) : ''}" data-detail="${esc(i.id)}"${curColor ? ` data-color="${esc(curColor.key)}"` : ''} />
               <button type="button" class="pick-float ${picked ? 'on' : ''}" data-pick="${esc(i.id)}">${picked ? '♥' : '♡'}</button>
             </div>
             <div class="look-body">
@@ -813,6 +935,7 @@
               <h3>${esc(i.name)}</h3>
               <div class="look-price">${fmt(i.price)}</div>
               ${i.tag ? `<div class="tag-row"><span class="tag-pill hot">${esc(i.tag)}</span><span class="tag-pill">${esc(i.spec)}</span></div>` : ''}
+              ${cols ? `<div class="color-row">${cols.map(c => `<button type="button" class="color-chip ${c.key === curColor.key ? 'selected' : ''}" data-color="${esc(c.key)}" data-id="${esc(i.id)}" title="${esc(c.name)}" aria-label="${esc(c.name)}"><span style="background:${esc(c.swatch)}"></span></button>`).join('')}<span class="color-count">${cols.length} COLORS</span></div>` : ''}
               <div class="size-row">
                 ${sizes.map(s => `<button type="button" class="sz ${s === cur ? 'on' : ''}" data-id="${esc(i.id)}" data-sz="${esc(s)}">${esc(s)}</button>`).join('')}
               </div>
@@ -821,6 +944,17 @@
           </article>
         `;
       }).join('');
+    }
+
+    function addToBag(p, size, colorKey) {
+      const cols = productColors(p);
+      const col = cols ? (cols.find(c => c.key === colorKey) || cols[0]) : null;
+      const color = col ? col.name : '';
+      const ex = state.bag.find(x => x.id === p.id && x.size === size && (x.color || '') === color);
+      if (ex) ex.qty += 1;
+      else state.bag.push({ id: p.id, name: p.name, price: p.price, size, color, qty: 1 });
+      renderBag();
+      showToast(`${p.name}${color ? ' · ' + color : ''} (${size}) 담김`);
     }
 
     function renderBag() {
@@ -837,7 +971,7 @@
           <div class="bag-row">
             <div>
               <div style="font-size:13px;font-weight:600;">${esc(b.name)}</div>
-              <div style="font-size:11.5px;color:#6e6e6b;">옵션: ${esc(b.size)} · ${fmt(b.price)}</div>
+              <div style="font-size:11.5px;color:#6e6e6b;">옵션: ${esc([b.size, b.color].filter(Boolean).join(' · '))} · ${fmt(b.price)}</div>
             </div>
             <div style="display:flex;align-items:center;gap:6px;">
               <button class="q-btn" type="button" data-idx="${idx}" data-d="-1">-</button>
@@ -860,6 +994,8 @@
     });
 
     grid.addEventListener('click', e => {
+      const col = e.target.closest('.color-chip');
+      if (col) { state.colors[col.dataset.id] = col.dataset.color; render(); return; }
       const sz = e.target.closest('.sz');
       if (sz) { state.sizes[sz.dataset.id] = sz.dataset.sz; render(); return; }
       const pk = e.target.closest('.pick-float');
@@ -872,12 +1008,7 @@
       const ad = e.target.closest('.add-bag');
       if (ad) {
         const item = ITEMS.find(x => x.id === ad.dataset.add);
-        const size = state.sizes[item.id] || item.sizes[0];
-        const ex = state.bag.find(x => x.id === item.id && x.size === size);
-        if (ex) ex.qty += 1;
-        else state.bag.push({ id: item.id, name: item.name, price: item.price, size, qty: 1 });
-        renderBag();
-        showToast(`${item.name} (${size}) 담김`);
+        addToBag(item, state.sizes[item.id] || item.sizes[0], state.colors[item.id]);
       }
     });
 
@@ -1182,7 +1313,7 @@
         orderNo: makeOrderNo('ET'),
         orderedAt: new Date().toISOString(),
         brand: 'ETONNE',
-        items: state.bag.map(i => ({ id: i.id, name: i.name, size: i.size, price: i.price, qty: i.qty })),
+        items: state.bag.map(i => ({ id: i.id, name: i.name, size: i.size, color: i.color || '', price: i.price, qty: i.qty })),
         amount: cartAmount(),
         shippingFee: 0,
         name: info.name,
@@ -1208,6 +1339,91 @@
       coResultEl.classList.add('show');
       showToast('주문번호 ' + order.orderNo + ' 임시 저장');
       coResultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    /* ===== PRODUCT DETAIL : 컬러 · 룩북 / 제품컷 갤러리 ===== */
+    const detailBg = document.getElementById('detailBg');
+    const detailBody = document.getElementById('detailBody');
+    const dtOptionEl = document.getElementById('dtOption');
+    const dtPriceEl = document.getElementById('dtPrice');
+    const dtAddBtn = document.getElementById('dtAddBtn');
+    const detailState = { id: null, color: null, view: 'look' };
+
+    function openDetail(id, colorKey) {
+      const p = ITEMS.find(x => x.id === id);
+      if (!p) return;
+      const cols = productColors(p);
+      detailState.id = p.id;
+      detailState.color = cols ? ((cols.find(c => c.key === colorKey) || cols[0]).key) : null;
+      detailState.view = 'look';
+      renderDetail();
+      detailBg.classList.add('open');
+      detailBody.scrollTop = 0;
+    }
+
+    function closeDetail() { detailBg.classList.remove('open'); }
+
+    function renderDetail() {
+      const p = ITEMS.find(x => x.id === detailState.id);
+      if (!p) return;
+      const cols = productColors(p);
+      const col = cols ? (cols.find(c => c.key === detailState.color) || cols[0]) : null;
+      const lookSrc = col ? col.look : p.img;
+      const prodSrc = col ? (col.product || col.look) : p.img;
+      const view = detailState.view === 'product' ? 'product' : 'look';
+      const mainSrc = view === 'product' ? prodSrc : lookSrc;
+      const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
+      const curSize = state.sizes[p.id] || sizes[0];
+      detailBody.innerHTML = `
+        <div class="dt-gallery">
+          <img class="dt-main" src="${esc(mainSrc)}" alt="${esc(p.name)}${col ? ' ' + esc(col.name) : ''} ${view === 'product' ? '제품컷' : '룩북'} 이미지" />
+        </div>
+        <div class="dt-thumbs">
+          <button class="dt-thumb ${view === 'look' ? 'active' : ''}" type="button" data-dtview="look"><img src="${esc(lookSrc)}" alt="" /><span>LOOKBOOK 룩북</span></button>
+          <button class="dt-thumb ${view === 'product' ? 'active' : ''}" type="button" data-dtview="product"><img src="${esc(prodSrc)}" alt="" /><span>PRODUCT 제품컷</span></button>
+        </div>
+        <div class="dt-block">
+          <div class="dt-cat">${esc(p.catName || '')}${p.tag ? ' · ' + esc(p.tag) : ''}</div>
+          <h2 class="dt-name" id="dtName">${esc(p.name)}</h2>
+          ${p.nameEn ? `<div class="dt-en">${esc(p.nameEn)}</div>` : ''}
+          <div class="dt-price">${fmt(p.price)}</div>
+          ${p.spec ? `<div class="dt-spec">${esc(p.spec)}</div>` : ''}
+          ${cols ? `<div class="dt-label">COLOR — ${esc(col.name)}</div>
+            <div class="dt-colors">${cols.map(c => `<button type="button" class="dt-color ${c.key === col.key ? 'active' : ''}" data-dtcolor="${esc(c.key)}"><i style="background:${esc(c.swatch)}"></i>${esc(c.name)}</button>`).join('')}</div>` : ''}
+          <div class="dt-label">SIZE</div>
+          <div class="dt-sizes">${sizes.map(s => `<button type="button" class="dt-size ${s === curSize ? 'selected' : ''}" data-dtsize="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+          ${p.desc ? `<p class="dt-desc">${esc(p.desc)}</p>` : ''}
+        </div>
+      `;
+      dtOptionEl.textContent = [curSize, col ? col.name : ''].filter(Boolean).join(' · ');
+      dtPriceEl.textContent = fmt(p.price);
+      detailBody.scrollTop = 0;
+    }
+
+    document.getElementById('detailCloseBtn').addEventListener('click', closeDetail);
+    detailBg.addEventListener('click', e => { if (e.target === detailBg) closeDetail(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && detailBg.classList.contains('open')) closeDetail(); });
+
+    detailBody.addEventListener('click', e => {
+      const viewBtn = e.target.closest('[data-dtview]');
+      if (viewBtn) { detailState.view = viewBtn.dataset.dtview; renderDetail(); return; }
+      const colorBtn = e.target.closest('[data-dtcolor]');
+      if (colorBtn) { detailState.color = colorBtn.dataset.dtcolor; detailState.view = 'look'; renderDetail(); return; }
+      const sizeBtn = e.target.closest('[data-dtsize]');
+      if (sizeBtn) { state.sizes[detailState.id] = sizeBtn.dataset.dtsize; renderDetail(); render(); }
+    });
+
+    dtAddBtn.addEventListener('click', () => {
+      const p = ITEMS.find(x => x.id === detailState.id);
+      if (!p) return;
+      addToBag(p, state.sizes[p.id] || p.sizes[0], detailState.color);
+    });
+
+    document.addEventListener('click', e => {
+      const trg = e.target.closest('[data-detail]');
+      if (!trg) return;
+      e.preventDefault();
+      openDetail(trg.dataset.detail, trg.dataset.color || null);
     });
 
     render();
