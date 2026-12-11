@@ -296,6 +296,7 @@
       cursor: pointer;
     }
     .sz.on { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .look-card .add-bag { margin-top: auto; }
     .add-bag {
       margin-top: 8px;
       width: 100%;
@@ -510,7 +511,8 @@
 
     /* ===== PRODUCT DETAIL SHEET ===== */
     .sheet.detail { width: min(520px, 100%); max-height: 94vh; }
-    .dt-gallery { background: var(--surface); border-bottom: 1px solid var(--ink); }
+    .dt-gallery { background: #141414; border-bottom: 1px solid var(--ink); }
+    .dt-gallery.is-product { background: #efece6; }
     .dt-main { width: 100%; height: min(46vh, 430px); object-fit: contain; display: block; }
     .dt-thumbs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
     .dt-thumb { border: 0; border-left: 1px solid var(--line); background: #ffffff; padding: 0; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: var(--muted); }
@@ -1375,7 +1377,7 @@
       const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['FREE'];
       const curSize = state.sizes[p.id] || sizes[0];
       detailBody.innerHTML = `
-        <div class="dt-gallery">
+        <div class="dt-gallery ${view === 'product' ? 'is-product' : ''}">
           <img class="dt-main" src="${esc(mainSrc)}" alt="${esc(p.name)}${col ? ' ' + esc(col.name) : ''} ${view === 'product' ? '제품컷' : '룩북'} 이미지" />
         </div>
         <div class="dt-thumbs">
