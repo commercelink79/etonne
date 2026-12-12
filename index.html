@@ -576,7 +576,7 @@
           <h2>도시적 엣지와 밀라노 테일러링의 결합</h2>
           <p>프라다의 인텔리전트한 블랙&amp;화이트 나일론 무드에 시크한 스트리트 테일러링을 더한 에톤 1979 컬렉션.</p>
         </div>
-        <a class="btn-urban" href="#looks">SHOP ALL (20)</a>
+        <a class="btn-urban" href="#looks">SHOP ALL (30)</a>
       </div>
     </section>
 
@@ -662,14 +662,14 @@
     <section class="shop-sec" id="looks">
       <div class="sec-head">
         <h3>READY-TO-WEAR</h3>
-        <span id="metaCount">20 ITEMS</span>
+        <span id="metaCount">30 ITEMS</span>
       </div>
       <div class="tabs" id="tabBar">
-        <button class="tab active" data-cat="all">ALL (20)</button>
-        <button class="tab" data-cat="tailor">TAILORING &amp; OUTER (5)</button>
-        <button class="tab" data-cat="knit">KNIT &amp; SHIRT (4)</button>
-        <button class="tab" data-cat="bottom">PANTS &amp; SKIRT (6)</button>
-        <button class="tab" data-cat="acc">CAP &amp; SCARF (5)</button>
+        <button class="tab active" data-cat="all">ALL (30)</button>
+        <button class="tab" data-cat="tailor">TAILORING &amp; OUTER (8)</button>
+        <button class="tab" data-cat="knit">KNIT &amp; SHIRT (7)</button>
+        <button class="tab" data-cat="bottom">PANTS &amp; SKIRT (8)</button>
+        <button class="tab" data-cat="acc">CAP &amp; SCARF (7)</button>
       </div>
       <div class="look-grid" id="lookGrid"></div>
     </section>
@@ -848,7 +848,7 @@
          - isExample: true  → 브랜드 무드를 채워 두는 예시 상품. 실물 상품이 등록되면 자동으로 줄어듭니다.
          - isExample: false → 실제 등록 상품. 이 개수(R)만큼 예시가 1개씩 빠집니다.
          - ex: 예시 노출 우선순위(낮을수록 오래 남음).
-         - 화면 노출 = 실제 R개 + 예시 (20 - R)개 → 실제 상품이 20개가 되면 예시는 0개가 됩니다. */
+         - 화면 노출 = 실제 R개 + 예시 (30 - R)개 → 실제 상품이 30개가 되면 예시는 0개가 됩니다. */
 
       // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
       { isExample: false, id: 'ET-PT12', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
@@ -877,36 +877,45 @@
           { key: 'pink', name: '그레이 핑크', swatch: 'linear-gradient(135deg,#aab0b3 0 52%,#e7b6c3 52% 100%)', look: './marais-pink-look.jpg', product: './marais-pink-product.jpg' }
         ] },
 
-      /* 예시 상품 (코드 19개 · 현재 18개 노출) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
+      /* 예시 상품 (코드 28개 · 현재 28개 노출) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
          ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다.
-         현재 실제 상품 2개(ET-PT12 · ET-KN11) → ex 19 가 빠져 예시 18개 + 실제 2개 = 20개 노출. */
+         현재 실제 상품 2개(ET-PT12 · ET-KN11) + 예시 28개 = 30개 노출. */
 
-      // TAILORING & OUTER (6)
+      // TAILORING & OUTER (8)
       { isExample: true, ex: 1, id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '스탠드 카라 싱글 스냅 하프 코트', price: 778000, img: './ex-et-jk01.jpg', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 5, id: 'ET-JK03', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '캐시미어 더블 브레스티드 코트', price: 1088000, img: './ex-et-jk03.jpg', spec: '캐시미어 울', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 9, id: 'ET-JK07', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '비엘라 박시 싱글 블레이저', price: 890000, img: './ex-et-jk07.jpg', spec: '울 스트라이프', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 13, id: 'ET-CT08', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '개버딘 스톰 플랩 트렌치 코트', price: 1120000, img: './ex-et-ct08.jpg', spec: '코튼 개버딘', sizes: ['S', 'M'] },
       { isExample: true, ex: 16, id: 'ET-JK09', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '메탈 트라이앵글 퀼팅 자켓', price: 790000, img: './ex-et-jk09.jpg', spec: '나일론+울', sizes: ['S', 'M'] },
       { isExample: true, ex: 19, id: 'ET-CT10', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '1979 캐시미어 테일러드 롱 코트', price: 1290000, img: './ex-et-ct10.jpg', spec: '캐시미어 100%', sizes: ['S', 'M'] },
+      { isExample: true, ex: 23, id: 'ET-JK12', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'NEW', name: '스톤 화이트 싱글 브레스트 블레이저', price: 968000, img: './ex-et-jk12.jpg', spec: '울 크레이프', sizes: ['S', 'M'] },
+      { isExample: true, ex: 27, id: 'ET-CT12', cat: 'tailor', catName: 'TAILORING & OUTER', tag: '', name: '차콜 울 발마칸 코트', price: 1180000, img: './ex-et-ct12.jpg', spec: '울·캐시미어', sizes: ['S', 'M'] },
 
-      // KNIT & SHIRT (3)
+      // KNIT & SHIRT (6)
       { isExample: true, ex: 2, id: 'ET-KN01', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'BEST', name: '트리플 리본 라운드 니트', price: 458000, img: './ex-et-kn01.jpg', spec: '메리노 울', sizes: ['S', 'M'] },
       { isExample: true, ex: 6, id: 'ET-SH02', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', name: '밀라노 포플린 스트라이프 셔츠', price: 438000, img: './ex-et-sh02.jpg', spec: '고밀도 코튼', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 10, id: 'ET-KN08', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '캐시미어 투웨이 집업 니트', price: 580000, img: './ex-et-kn08.jpg', spec: '캐시미어 100%', sizes: ['S', 'M'] },
+      { isExample: true, ex: 20, id: 'ET-KN14', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', name: '스톤 화이트 케이블 크루넥 니트', price: 428000, img: './ex-et-kn14.jpg', spec: '울·캐시미어 블렌드', sizes: ['S', 'M'] },
+      { isExample: true, ex: 24, id: 'ET-SH14', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '블랙 사틴 백오픈 셔츠', price: 358000, img: './ex-et-sh14.jpg', spec: '실크 블렌드 사틴', sizes: ['S', 'M'] },
+      { isExample: true, ex: 28, id: 'ET-KN16', cat: 'knit', catName: 'KNIT & SHIRT', tag: '', name: '차콜 울 터틀넥 베스트', price: 398000, img: './ex-et-kn16.jpg', spec: '메리노 울', sizes: ['S', 'M'] },
 
-      // PANTS & SKIRT (5)
+      // PANTS & SKIRT (7)
       { isExample: true, ex: 3, id: 'ET-BT01', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'BEST', name: '모던 테일러드 슬랙스', price: 458000, img: './ex-et-bt01.jpg', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 7, id: 'ET-BT03', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'BEST', name: '오버랩 와이드 슬랙스', price: 488000, img: './ex-et-bt03.jpg', spec: '버진 울', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 11, id: 'ET-BT05', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'BEST', name: 'H라인 울 스커트', price: 558000, img: './ex-et-bt05.jpg', spec: '울 100%', sizes: ['S', 'M', 'L'] },
       { isExample: true, ex: 14, id: 'ET-BT07', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '볼륨 플레어 롱 스커트', price: 418000, img: './ex-et-bt07.jpg', spec: '코튼 나일론', sizes: ['S', 'M'] },
       { isExample: true, ex: 17, id: 'ET-BT10', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '스트링 나일론 카고 팬츠', price: 478000, img: './ex-et-bt10.jpg', spec: '테크니컬 나일론', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 21, id: 'ET-BT13', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '차콜 울 와이드 테일러드 팬츠', price: 486000, img: './ex-et-bt13.jpg', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
+      { isExample: true, ex: 25, id: 'ET-BT15', cat: 'bottom', catName: 'PANTS & SKIRT', tag: '', name: '블랙 울 A라인 맥시 스커트', price: 458000, img: './ex-et-bt15.jpg', spec: '울 100%', sizes: ['S', 'M'] },
 
-      // CAP & SCARF (5)
+      // CAP & SCARF (7)
       { isExample: true, ex: 4, id: 'ET-AC01', cat: 'acc', catName: 'CAP & SCARF', tag: 'BEST', name: '리나일론 트라이앵글 볼캡', price: 240000, img: './ex-et-ac01.jpg', spec: '테크니컬 나일론', sizes: ['FREE'] },
       { isExample: true, ex: 8, id: 'ET-AC02', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '블랙·그레이 스키니 니트 스카프', price: 280000, img: './ex-et-ac02.jpg', spec: '메리노 울', sizes: ['FREE'] },
       { isExample: true, ex: 12, id: 'ET-AC03', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '나일론 스톰 버킷 햇', price: 290000, img: './ex-et-ac03.jpg', spec: '발수 나일론', sizes: ['FREE'] },
       { isExample: true, ex: 15, id: 'ET-AC05', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '밀라노 실크 투왈 까레 스카프', price: 320000, img: './ex-et-ac05.jpg', spec: '실크 100%', sizes: ['FREE'] },
       { isExample: true, ex: 18, id: 'ET-AC07', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '캐시미어 더블 페이스 머플러', price: 360000, img: './ex-et-ac07.jpg', spec: '캐시미어 100%', sizes: ['FREE'] },
+      { isExample: true, ex: 22, id: 'ET-AC10', cat: 'acc', catName: 'CAP & SCARF', tag: '', name: '블랙 브러시드 울 베레', price: 168000, img: './ex-et-ac10.jpg', spec: '브러시드 울', sizes: ['FREE'] },
+      { isExample: true, ex: 26, id: 'ET-AC12', cat: 'acc', catName: 'CAP & SCARF', tag: 'NEW', name: '차콜 케이블 니트 머플러', price: 218000, img: './ex-et-ac12.jpg', spec: '울·모헤어', sizes: ['FREE'] },
     ];
 
     const CAT_META = {
@@ -938,10 +947,10 @@
 
     /* ===== 예시 상품 자동 차감 =====
        실제 등록 상품 R개 = 기본 코드의 isExample:false 상품 + ADMIN에서 등록한 상품
-       → 예시 상품은 (20 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
-       실제 상품이 20개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
+       → 예시 상품은 (30 - R)개만 노출하고, ex 번호가 큰 예시부터 자동으로 빠집니다.
+       실제 상품이 30개가 되면 예시는 0개가 되어 사이트에는 실물 상품만 남습니다.
        앞으로 실제 상품을 추가할 때는 isExample: false 로 넣으면 이 규칙이 그대로 적용됩니다. */
-    const DISPLAY_TARGET = 20;
+    const DISPLAY_TARGET = 30;
     const REAL_BASE = BASE_ITEMS.filter(i => !i.isExample);
     const EXAMPLE_BASE = BASE_ITEMS.filter(i => i.isExample)
       .slice()
@@ -1112,7 +1121,7 @@
       const over = real >= DISPLAY_TARGET;
       adminStatsEl.innerHTML =
         '<span class="as-main">실제 등록 <b>' + real + '</b>개 · 예시 <b>' + shown + '</b>개 표시 중</span>' +
-        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '20개 도달 시 예시 자동 종료') + '</span>';
+        '<span class="as-sub">' + (over ? '예시 종료 — 실물 상품만 노출됩니다' : '30개 도달 시 예시 자동 종료') + '</span>';
     }
 
     function refreshAdminThumb() {
