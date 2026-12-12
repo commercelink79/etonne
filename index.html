@@ -513,6 +513,7 @@
       .launch-shot .cap { font-size: 8px; letter-spacing: 0.02em; padding: 6px 7px 7px; }
       .launch-foot button { width: 100%; }
     }
+    .drop-gallery { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #2b2b2b; }
 
     /* 컬러 칩 (카드 · 상세) */
     .color-row { display: flex; gap: 4px; margin-top: 7px; align-items: center; flex-wrap: wrap; }
@@ -581,6 +582,33 @@
 
     <section class="launch" id="new">
       <div class="launch-head">
+        <div class="launch-eyebrow">ETONNE NEW DROP · 2026 WINTER</div>
+        <div class="launch-row">
+          <div>
+            <h2>사이드 스트라이프 핀턱 와이드 팬츠</h2>
+            <div class="launch-en">Side Stripe Pintuck Wide Pants · Black · FREE</div>
+          </div>
+          <div class="launch-price">79,000원</div>
+        </div>
+      </div>
+      <div class="drop-gallery">
+        <button class="launch-shot" type="button" data-detail="ET-PT12" data-color="black" aria-label="사이드 스트라이프 핀턱 와이드 팬츠 착장 화보 크게 보기">
+          <img src="./stripe-wide-pants-look.jpg" alt="사이드 스트라이프 핀턱 와이드 팬츠 착장 룩북" />
+          <span class="cap"><span>LOOKBOOK</span><span>착장 화보</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-PT12" data-color="black" aria-label="사이드 스트라이프 핀턱 와이드 팬츠 제품컷 크게 보기">
+          <img src="./stripe-wide-pants-product.jpg" alt="사이드 스트라이프 핀턱 와이드 팬츠 제품컷" />
+          <span class="cap"><span>PRODUCT</span><span>제품컷</span></span>
+        </button>
+      </div>
+      <div class="launch-foot">
+        <span class="note">허리 전체 밴딩 + 스트링 · 핀턱 와이드 핏 · 아이보리×버건디 사이드 스트라이프 · FREE</span>
+        <button type="button" data-detail="ET-PT12" data-color="black">DETAIL — 상세 보기</button>
+      </div>
+    </section>
+
+    <section class="launch" id="new-knit">
+      <div class="launch-head">
         <div class="launch-eyebrow">ETONNE NEW ARRIVAL · 2026 WINTER</div>
         <div class="launch-row">
           <div>
@@ -638,10 +666,10 @@
       </div>
       <div class="tabs" id="tabBar">
         <button class="tab active" data-cat="all">ALL (20)</button>
-        <button class="tab" data-cat="tailor">TAILORING &amp; OUTER (6)</button>
+        <button class="tab" data-cat="tailor">TAILORING &amp; OUTER (5)</button>
         <button class="tab" data-cat="knit">KNIT &amp; SHIRT (4)</button>
-        <button class="tab" data-cat="bottom">PANTS &amp; SKIRT (5)</button>
-        <button class="tab" data-cat="acc">CAP &amp; SCARF (5)</button>
+        <button class="tab" data-cat="bottom">PANTS &amp; SKIRT (6)</button>
+        <button class="tab" data-cat="acc">CAP &amp; SCARF (4)</button>
       </div>
       <div class="look-grid" id="lookGrid"></div>
     </section>
@@ -823,6 +851,18 @@
          - 화면 노출 = 실제 R개 + 예시 (20 - R)개 → 실제 상품이 20개가 되면 예시는 0개가 됩니다. */
 
       // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
+      { isExample: false, id: 'ET-PT12', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
+        name: '사이드 스트라이프 핀턱 와이드 팬츠',
+        nameEn: 'Side Stripe Pintuck Wide Pants',
+        price: 79000,
+        img: './stripe-wide-pants-look.jpg',
+        spec: '블랙 · 아이보리×버건디 스트라이프',
+        sizes: ['FREE'],
+        desc: '허리 전체에 밴딩을 넣고 블랙 스트링(메탈 팁)으로 조임을 잡은 와이드 팬츠입니다. 앞판 다리 중앙의 핀턱 라인이 세로로 길게 떨어져 다리가 곧게 보이고, 옆선 바깥으로는 아이보리 바탕에 버건디·네이비 멀티 스트라이프가 이어져 도시적인 트랙 무드를 만듭니다. 블랙 터틀넥 위에 테일러드 코트를 걸치거나 니트에 그대로 매치해도 실루엣이 흐트러지지 않습니다. FREE 사이즈로 허리 밴딩이 여유 있게 잡아 줍니다.',
+        colors: [
+          { key: 'black', name: '블랙', swatch: '#141414', look: './stripe-wide-pants-look.jpg', product: './stripe-wide-pants-product.jpg' }
+        ] },
+
       { isExample: false, id: 'ET-KN11', cat: 'knit', catName: 'KNIT & SHIRT', tag: 'NEW', badge: 'NEW',
         name: '밀라노 스트라이프 하이넥 집업 니트',
         nameEn: 'Milano Stripe High-Neck Zip-Up Knit',
@@ -837,8 +877,9 @@
           { key: 'pink', name: '그레이 핑크', swatch: 'linear-gradient(135deg,#aab0b3 0 52%,#e7b6c3 52% 100%)', look: './marais-pink-look.jpg', product: './marais-pink-product.jpg' }
         ] },
 
-      /* 예시 상품 (19개) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
-         ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다. */
+      /* 예시 상품 (코드 19개 · 현재 18개 노출) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
+         ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다.
+         현재 실제 상품 2개(ET-PT12 · ET-KN11) → ex 19·18 이 빠져 예시 18개 + 실제 2개 = 20개 노출. */
 
       // TAILORING & OUTER (6)
       { isExample: true, ex: 1, id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '스탠드 카라 싱글 스냅 하프 코트', price: 778000, img: './ex-et-jk01.jpg', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
