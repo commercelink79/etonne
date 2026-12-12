@@ -502,6 +502,7 @@
     .launch-en { margin-top: 7px; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; color: #8f8f8a; text-transform: uppercase; }
     .launch-price { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
     .launch-gallery { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #2b2b2b; }
+    .launch-gallery.g4 { grid-template-columns: repeat(2, 1fr); }
     .launch-shot { border: 0; border-left: 1px solid #2b2b2b; background: #101010; padding: 0; cursor: pointer; display: block; text-align: left; font-family: inherit; color: #ffffff; }
     .launch-shot:first-child { border-left: 0; }
     .launch-shot img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
@@ -577,6 +578,41 @@
           <p>프라다의 인텔리전트한 블랙&amp;화이트 나일론 무드에 시크한 스트리트 테일러링을 더한 에톤 1979 컬렉션.</p>
         </div>
         <a class="btn-urban" href="#looks">SHOP ALL (30)</a>
+      </div>
+    </section>
+
+    <section class="launch" id="new-pocket">
+      <div class="launch-head">
+        <div class="launch-eyebrow">ETONNE NEW DROP · 4 COLORWAYS · 2026 WINTER</div>
+        <div class="launch-row">
+          <div>
+            <h2>포켓 핀턱 조거 팬츠</h2>
+            <div class="launch-en">Pocket Pintuck Jogger Pants · Pink / Brown / Charcoal / Black · FREE</div>
+          </div>
+          <div class="launch-price">각 99,000원</div>
+        </div>
+      </div>
+      <div class="launch-gallery g4">
+        <button class="launch-shot" type="button" data-detail="ET-PT13" data-color="pink" aria-label="포켓 핀턱 조거 팬츠 베이비핑크 착장 화보 크게 보기">
+          <img src="./pocket-jogger-pink.jpg" alt="포켓 핀턱 조거 팬츠 베이비핑크 착장 룩북" />
+          <span class="cap"><span>BABY PINK</span><span>베이비핑크</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-PT14" data-color="brown" aria-label="포켓 핀턱 조거 팬츠 브라운 착장 화보 크게 보기">
+          <img src="./pocket-jogger-brown.jpg" alt="포켓 핀턱 조거 팬츠 브라운 착장 룩북" />
+          <span class="cap"><span>BROWN</span><span>브라운</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-PT15" data-color="charcoal" aria-label="포켓 핀턱 조거 팬츠 차콜그레이 착장 화보 크게 보기">
+          <img src="./pocket-jogger-charcoal.jpg" alt="포켓 핀턱 조거 팬츠 차콜그레이 착장 룩북" />
+          <span class="cap"><span>CHARCOAL</span><span>차콜그레이</span></span>
+        </button>
+        <button class="launch-shot" type="button" data-detail="ET-PT16" data-color="black" aria-label="포켓 핀턱 조거 팬츠 블랙 착장 화보 크게 보기">
+          <img src="./pocket-jogger-black.jpg" alt="포켓 핀턱 조거 팬츠 블랙 착장 룩북" />
+          <span class="cap"><span>BLACK</span><span>블랙</span></span>
+        </button>
+      </div>
+      <div class="launch-foot">
+        <span class="note">허리 전체 밴딩 + 배색 스트링(가죽 팁) · 포켓 아래 핀턱 세로 라인 · 밑단 조임 와이드 조거 · FREE · 컬러별 개별 상품</span>
+        <button type="button" data-detail="ET-PT13" data-color="pink">4 COLORWAYS — 상세 보기</button>
       </div>
     </section>
 
@@ -851,6 +887,54 @@
          - 화면 노출 = 실제 R개 + 예시 (30 - R)개 → 실제 상품이 30개가 되면 예시는 0개가 됩니다. */
 
       // 실제 등록 상품 (isExample: false) — 예시 차감의 기준이 되는 상품
+      { isExample: false, id: 'ET-PT13', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
+        name: '포켓 핀턱 조거 팬츠 · 베이비핑크',
+        nameEn: 'Pocket Pintuck Jogger Pants · Baby Pink',
+        price: 99000,
+        img: './pocket-jogger-pink.jpg',
+        spec: '베이비핑크 · 아이보리 스트링(가죽 팁)',
+        sizes: ['FREE'],
+        desc: '허리 전체에 밴딩을 넣고 아이보리 스트링 끝에 가죽 팁을 달아 조임을 잡은 와이드 조거 팬츠입니다. 앞 허리 아래에 큰 포켓을 얹고 포켓 아래로 핀턱을 한 번 접어 다리 앞판까지 세로 라인을 이어 주었습니다. 밑단은 스트링으로 조여 부풀린 조거 실루엣이라 크림 니트나 그레이 코트 위에 걸쳐도 부드러운 대비가 살아납니다. FREE 사이즈로 허리 밴딩이 여유 있게 잡아 줍니다.',
+        colors: [
+          { key: 'pink', name: '베이비핑크', swatch: '#f2c6ca', look: './pocket-jogger-pink.jpg', product: './pocket-jogger-pink-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'ET-PT14', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
+        name: '포켓 핀턱 조거 팬츠 · 브라운',
+        nameEn: 'Pocket Pintuck Jogger Pants · Brown',
+        price: 99000,
+        img: './pocket-jogger-brown.jpg',
+        spec: '브라운 · 브라운 스트링(가죽 팁)',
+        sizes: ['FREE'],
+        desc: '초콜릿 브라운 원단에 같은 톤의 스트링과 탠 컬러 가죽 팁을 맞춘 와이드 조거 팬츠입니다. 허리 전체 밴딩 위로 스트링이 길게 떨어지고, 포켓 아래 핀턱과 다리 앞판 세로 스티치가 실루엣을 곧게 잡아 줍니다. 블랙 터틀넥에 그대로 받쳐 입거나 아이보리 셔츠·울 코트와 톤온톤으로 묶으면 밀라노식 미니멀 룩이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'brown', name: '브라운', swatch: '#6f4a33', look: './pocket-jogger-brown.jpg', product: './pocket-jogger-brown-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'ET-PT15', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
+        name: '포켓 핀턱 조거 팬츠 · 차콜그레이',
+        nameEn: 'Pocket Pintuck Jogger Pants · Charcoal Grey',
+        price: 99000,
+        img: './pocket-jogger-charcoal.jpg',
+        spec: '차콜그레이 · 라이트 블루 스트링(가죽 팁)',
+        sizes: ['FREE'],
+        desc: '차콜 그레이 원단에 라이트 블루 스트링을 넣어 한 점만 색을 뺀 와이드 조거 팬츠입니다. 스트링 끝의 가죽 팁과 포켓 아래 핀턱, 다리 앞판의 세로 스티치가 도시적인 선을 만들고, 밑단 조임이 발목에서 실루엣을 잡아 줍니다. 블랙 탱크 위에 테일러드 롱 코트를 걸쳐 입으면 에톤의 테일러링 무드와 가장 가까운 조합이 됩니다. FREE 사이즈.',
+        colors: [
+          { key: 'charcoal', name: '차콜그레이', swatch: '#6b6f72', look: './pocket-jogger-charcoal.jpg', product: './pocket-jogger-charcoal-product.jpg' }
+        ] },
+
+      { isExample: false, id: 'ET-PT16', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
+        name: '포켓 핀턱 조거 팬츠 · 블랙',
+        nameEn: 'Pocket Pintuck Jogger Pants · Black',
+        price: 99000,
+        img: './pocket-jogger-black.jpg',
+        spec: '블랙 · 모카 브라운 스트링(가죽 팁)',
+        sizes: ['FREE'],
+        desc: '블랙 원단에 모카 브라운 스트링과 가죽 팁을 대비시킨 와이드 조거 팬츠입니다. 허리 전체 밴딩, 앞 포켓과 포켓 아래 핀턱, 다리 앞판 세로 스티치, 밑단 조임까지 같은 패턴으로 잡아 검정 팬츠인데도 표정이 살아 있습니다. 차콜 스웨터나 블랙 터틀넥에 매치하면 가장 단정하게 떨어지고, 코트 안에 받쳐 입어도 핀턱 라인이 눌리지 않습니다. FREE 사이즈.',
+        colors: [
+          { key: 'black', name: '블랙', swatch: '#141414', look: './pocket-jogger-black.jpg', product: './pocket-jogger-black-product.jpg' }
+        ] },
+
       { isExample: false, id: 'ET-PT12', cat: 'bottom', catName: 'PANTS & SKIRT', tag: 'NEW', badge: 'NEW',
         name: '사이드 스트라이프 핀턱 와이드 팬츠',
         nameEn: 'Side Stripe Pintuck Wide Pants',
@@ -879,7 +963,7 @@
 
       /* 예시 상품 (코드 28개 · 현재 28개 노출) — 실물 상품이 등록될 때마다 ex 번호가 큰 것부터 자동으로 빠집니다.
          ex 번호는 카테고리를 번갈아 매겨, 예시가 줄어도 한 카테고리만 사라지지 않게 했습니다.
-         현재 실제 상품 2개(ET-PT12 · ET-KN11) + 예시 28개 = 30개 노출. */
+         현재 실제 상품 6개(ET-PT13·14·15·16 포켓 조거 4색 + ET-PT12 · ET-KN11) + 예시 24개 = 30개 노출. */
 
       // TAILORING & OUTER (8)
       { isExample: true, ex: 1, id: 'ET-JK01', cat: 'tailor', catName: 'TAILORING & OUTER', tag: 'BEST', name: '스탠드 카라 싱글 스냅 하프 코트', price: 778000, img: './ex-et-jk01.jpg', spec: '이태리 울 개버딘', sizes: ['S', 'M', 'L'] },
