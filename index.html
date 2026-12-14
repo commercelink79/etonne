@@ -737,6 +737,7 @@
       </div>
       <div class="tabs" id="tabBar">
         <button class="tab active" data-cat="all">ALL (30)</button>
+        <button class="tab" data-cat="shop">SHOP (20)</button>
         <button class="tab" data-cat="tailor">TAILORING &amp; OUTER (8)</button>
         <button class="tab" data-cat="knit">KNIT &amp; SHIRT (7)</button>
         <button class="tab" data-cat="bottom">PANTS &amp; SKIRT (8)</button>
@@ -1273,11 +1274,21 @@
     }
     function fmt(n) { return n.toLocaleString('ko-KR') + '원'; }
 
+    /* SHOP 카테고리 = 실제 판매 등록 상품만 (브랜드 무드용 예시 상품 제외) */
+    const SHOP_CAT = 'shop';
+    function forSale(i) { return !i.isExample; }
+    function itemsFor(cat) {
+      if (cat === 'all') return ITEMS;
+      if (cat === SHOP_CAT) return ITEMS.filter(forSale);
+      return ITEMS.filter(i => i.cat === cat);
+    }
+
     function syncCounts() {
       document.querySelectorAll('.tab').forEach(t => {
         const cat = t.dataset.cat;
-        const n = cat === 'all' ? ITEMS.length : ITEMS.filter(i => i.cat === cat).length;
-        t.textContent = (cat === 'all' ? 'ALL' : CAT_META[cat].label) + ' (' + n + ')';
+        const n = itemsFor(cat).length;
+        const label = cat === 'all' ? 'ALL' : (cat === SHOP_CAT ? 'SHOP' : CAT_META[cat].label);
+        t.textContent = label + ' (' + n + ')';
       });
       const cta = document.querySelector('.btn-urban');
       if (cta) cta.textContent = 'SHOP ALL (' + ITEMS.length + ')';
@@ -1285,7 +1296,7 @@
 
     function render() {
       syncCounts();
-      const list = state.cat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === state.cat);
+      const list = itemsFor(state.cat);
       metaCount.textContent = `${list.length} ITEMS`;
       grid.innerHTML = list.map(i => {
         const sizes = (i.sizes && i.sizes.length) ? i.sizes : ['FREE'];
